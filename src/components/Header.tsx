@@ -13,7 +13,7 @@ const Header = () => {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 bg-black z-50 border-b border-gray-800">
+    <header className="top-0 left-0 right-0 bg-black z-50 border-b border-gray-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-2">
@@ -29,6 +29,14 @@ const Header = () => {
             >
               Home
             </button>
+            <a
+              href="https://linktr.ee/fly.iammrvilla"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-300 hover:text-[#08908D] transition-colors font-medium"
+            >
+              Portfolio
+            </a>
             {/* <button
               onClick={() => scrollToSection('portfolio')}
               className="text-gray-300 hover:text-[#08908D] transition-colors font-medium"
@@ -85,7 +93,15 @@ const Header = () => {
               >
                 Home
               </button>
-              <button
+              <a
+                href="https://linktr.ee/fly.iammrvilla"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block px-3 py-2 text-gray-300 hover:text-[#08908D] transition-colors w-full text-left"
+              >
+                Portfolio
+              </a>
+              {/* <button
                 onClick={() => scrollToSection('portfolio')}
                 className="block px-3 py-2 text-gray-300 hover:text-[#08908D] transition-colors w-full text-left"
               >
@@ -103,10 +119,11 @@ const Header = () => {
               >
                 Photography
               </button>
+              */}
               <button
                 onClick={() => scrollToSection('about')}
                 className="block px-3 py-2 text-gray-300 hover:text-[#08908D] transition-colors w-full text-left"
-              >
+              > 
                 About
               </button>
               <button

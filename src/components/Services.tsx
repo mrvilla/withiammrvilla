@@ -103,19 +103,19 @@ const Services = () => {
                   ))}
                 </ul>
 
-                <div className="border-t border-gray-700 pt-6">
+                {/* <div className="border-t border-gray-700 pt-6">
                   <div className="flex items-center justify-center">
-                    {/* <div>
+                    <div>
                       <span className="text-2xl font-bold text-white">{service.price}</span>
                       {service.price !== "Quote Based" && (
                         <span className="text-gray-400 text-sm ml-1">per project</span>
                       )}
-                    </div> */}
+                    </div>
                     <GradientButton className=" text-white px-4 py-2 rounded-lg transition-colors font-semibold">
                       Get Quote
                     </GradientButton>
                   </div>
-                </div>
+                </div> */}
               </div>
             );
           })}

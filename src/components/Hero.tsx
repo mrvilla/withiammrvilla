@@ -7,18 +7,18 @@ const Hero = () => {
   // };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center bg-black">
+    <section id="home" className="relative min-h-screen p-1 flex items-center justify-center bg-black">
       {/* Background Video Placeholder */}
-      <div className="absolute inset-0 opacity-20">
+      {/* <div className="absolute inset-0 opacity-20">
         <div className="w-full h-full bg-gradient-to-r from-sky-500/20 to-orange-500/20"></div>
-      </div>
+      </div> */}
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 mx-auto text-center">
         <div className="space-y-8">
           <div className="space-y-4">
-            <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight">
-              Drone videography and aerial cinematography for real estate, 
-              film production, tourism, and commercial projects.
+            <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight pt-8">
+              Drone videography for Real Estate, 
+              Film Production, Tourism, and Commercial Projects.
             </h1>
           </div>
 

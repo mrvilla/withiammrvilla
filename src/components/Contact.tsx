@@ -45,7 +45,7 @@ const Contact = () => {
           <div className="">
             <div>
               {/* <h3 className="text-2xl font-bold text-white mb-6">Get In Touch</h3> */}
-              <div className="flex justify-center align-items-center space-x-4">
+              <div className="flex flex-col md:flex-row justify-center items-center gap-4">
                 <div className="flex items-center align-items-center space-x-4">
                   <div className="bg-[#06B391]/20 p-3 rounded-lg">
                     <Mail className="h-6 w-6 text-[#06B391]" />
