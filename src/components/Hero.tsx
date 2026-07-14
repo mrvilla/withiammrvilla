@@ -16,7 +16,7 @@ const Hero = () => {
       <div className="relative z-10 mx-auto text-center">
         <div className="space-y-8">
           <div className="space-y-4">
-            <h1 className="text-5xl md:text-7xl font-bold text-white leading-tight pt-8">
+            <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight pt-8">
               Drone videography for Real Estate, 
               Film Production, Tourism, and Commercial Projects.
             </h1>
@@ -41,11 +41,11 @@ const Hero = () => {
           <div className="flex flex-wrap items-center justify-center gap-8 pt-8">
             <div className="flex items-center space-x-2 text-gray-400">
               <Award className="h-5 w-5 text-[#06B391]" />
-              <span>European A2 Certified</span>
+              <span>Japan Category 2 &amp; EU A2 Certified</span>
             </div>
             <div className="flex items-center space-x-2 text-gray-400">
               <MapPin className="h-5 w-5 text-[#06B391]" />
-              <span>Available Nationwide (Travel Available)</span>
+              <span>Based in Tokyo · Germany &amp; Spain · Travel Available</span>
             </div>
           </div>
         </div>

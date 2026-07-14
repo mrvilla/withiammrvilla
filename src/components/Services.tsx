@@ -1,68 +1,66 @@
-import { Home, Film, MapPin, Building, Camera, Zap } from 'lucide-react';
+import { Home, Film, MapPin, Camera, Clapperboard, Compass } from 'lucide-react';
 import GradientButton from './GradientButton';
 
 const Services = () => {
   const services = [
     {
       icon: Home,
-      title: "Real Estate",
-      description: "Stunning aerial photography and video tours that showcase properties from unique perspectives.",
-      features: ["Exterior & Interior Tours", "Neighborhood Overviews", "Luxury Property Showcases", "Commercial Listings"],
-      price: "From $299",
+      title: "Real Estate & Lifestyle",
+      description: "Aerial photography and video that showcase properties and lifestyle locations from unique perspectives.",
+      features: ["Property Showcases", "Neighborhood Overviews", "Lifestyle Visuals", "Listing Content"],
       popular: false
     },
     {
       icon: Film,
-      title: "Film & TV Production",
-      description: "Professional aerial cinematography for movies, commercials, music videos, and documentaries.",
-      features: ["4K/8K Video Capture", "Coordinated Multi-Drone Shots", "On-Set Collaboration", "Post-Production Support"],
-      price: "From $899",
+      title: "Aerial Cinematography",
+      description: "Creative aerial visuals for films, commercials, documentaries, and branded storytelling.",
+      features: ["Cinematic Aerial Footage", "Creative Visuals", "Production Support", "Color-Graded Deliverables"],
       popular: true
     },
     {
       icon: MapPin,
-      title: "Tourism & Events",
-      description: "Capture the beauty of destinations and the energy of events with breathtaking aerial footage.",
-      features: ["Destination Marketing", "Event Coverage", "Festival Documentation", "Tourism Campaigns"],
-      price: "From $499",
+      title: "Travel & Tourism",
+      description: "Destination films and travel visuals that capture place, atmosphere, and hospitality experiences.",
+      features: ["Destination Films", "Tourism Campaigns", "Hospitality Content", "Location Storytelling"],
       popular: false
     },
     {
-      icon: Building,
-      title: "Commercial & Industrial",
-      description: "Document construction progress, inspect infrastructure, and create compelling corporate content.",
-      features: ["Progress Documentation", "Infrastructure Inspection", "Corporate Videos", "Site Surveys"],
-      price: "From $599",
+      icon: Clapperboard,
+      title: "Events & Culture",
+      description: "Aerial coverage for cultural events, performances, and documentary-style storytelling.",
+      features: ["Event Coverage", "Cultural Documentaries", "Performance Visuals", "Location Scouting"],
       popular: false
     },
     {
       icon: Camera,
-      title: "Wedding & Special Events",
-      description: "Preserve life's most precious moments with cinematic aerial coverage of your special day.",
-      features: ["Ceremony Coverage", "Reception Aerials", "Venue Showcases", "Same-Day Highlights"],
-      price: "From $799",
+      title: "Social Media Content",
+      description: "Vertical reels and short-form edits ready for Instagram, YouTube, and Facebook.",
+      features: ["Reels & Shorts", "Promotional Cuts", "Platform-Ready Edits", "High-Res Deliverables"],
       popular: false
     },
     {
-      icon: Zap,
-      title: "Emergency & Custom",
-      description: "Rapid response services for urgent projects and fully customized aerial solutions.",
-      features: ["24/48 Hour Turnaround", "Emergency Response", "Custom Shot Lists", "Specialized Equipment"],
-      price: "Quote Based",
+      icon: Compass,
+      title: "Custom & Scouting",
+      description: "Tailored aerial solutions and exploration shoots for unique creative or commercial briefs.",
+      features: ["Custom Shot Lists", "Location Scouting", "Creative Collaborations", "Flexible Packages"],
       popular: false
     }
   ];
+
+  const scrollToContact = () => {
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <section id="services" className="py-20 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Our Services
+            Services
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            From real estate showcases to film production, we provide professional drone videography 
-            services tailored to your specific needs and industry requirements.
+            From real estate and tourism to cinematic storytelling and social content,
+            professional drone videography tailored to your project.
           </p>
         </div>
 
@@ -73,8 +71,8 @@ const Services = () => {
               <div
                 key={index}
                 className={`relative bg-black rounded-2xl p-8 border ${
-                  service.popular 
-                    ? 'border-[#06B391] shadow-lg shadow-[#06B391]/20' 
+                  service.popular
+                    ? 'border-[#06B391] shadow-lg shadow-[#06B391]/20'
                     : 'border-gray-700'
                 } transition-all hover:border-[#06B391] hover:shadow-lg hover:shadow-[#06B391]/10 group`}
               >
@@ -102,20 +100,6 @@ const Services = () => {
                     </li>
                   ))}
                 </ul>
-
-                {/* <div className="border-t border-gray-700 pt-6">
-                  <div className="flex items-center justify-center">
-                    <div>
-                      <span className="text-2xl font-bold text-white">{service.price}</span>
-                      {service.price !== "Quote Based" && (
-                        <span className="text-gray-400 text-sm ml-1">per project</span>
-                      )}
-                    </div>
-                    <GradientButton className=" text-white px-4 py-2 rounded-lg transition-colors font-semibold">
-                      Get Quote
-                    </GradientButton>
-                  </div>
-                </div> */}
               </div>
             );
           })}
@@ -125,10 +109,10 @@ const Services = () => {
           <div className="bg-black rounded-2xl p-8 border border-gray-600">
             <h3 className="text-2xl font-bold text-white mb-4">Need Something Custom?</h3>
             <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
-              Every project is unique. We work closely with clients to create tailored aerial solutions 
+              Every project is unique. We work closely with clients to create tailored aerial solutions
               that meet your specific requirements, timeline, and budget.
             </p>
-            <GradientButton className="text-white px-8 py-3 rounded-lg transition-colors font-semibold">
+            <GradientButton onClick={scrollToContact} className="text-white px-8 py-3 rounded-lg transition-colors font-semibold">
               Discuss Your Project
             </GradientButton>
           </div>

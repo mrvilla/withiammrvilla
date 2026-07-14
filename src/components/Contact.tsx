@@ -60,8 +60,8 @@ const Contact = () => {
                     <MapPin className="h-6 w-6 text-[#06B391]" />
                   </div>
                   <div>
-                    <p className="text-white font-semibold">Coverage Area</p>
-                    <p className="text-gray-400">Nationwide (Travel Available)</p>
+                    <p className="text-white font-semibold">Based In</p>
+                    <p className="text-gray-400">Tokyo · Germany · Spain · Travel Available</p>
                   </div>
                 </div>
                 <div className="flex items-center align-items-center space-x-4">

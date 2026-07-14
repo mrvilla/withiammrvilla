@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Instagram, Menu, X } from 'lucide-react';
+import { Instagram, Youtube, Menu, X } from 'lucide-react';
 import FlyWithIamIcon from './FlyWithIamIconGradient';
 import GradientButton from './GradientButton';
 
@@ -62,25 +62,58 @@ const Header = () => {
               Services
             </button>
             <div className="flex space-x-4 items-center justify-center">
-                  <a title='Instagram' href="https://www.instagram.com/fly_iammrvilla/reels/" className="text-gray-400 hover:text-[#06B391] transition-colors">
+                  <a
+                    title="Instagram"
+                    href="https://www.instagram.com/fly_iammrvilla/reels/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-[#06B391] transition-colors"
+                  >
                     <Instagram className="h-5 w-5" />
                   </a>
-                  {/* <a title='Youtube' href="https://www.youtube.com/@flyiammrvilla" className="text-gray-400 hover:text-[#06B391] transition-colors">
+                  <a
+                    title="YouTube"
+                    href="https://www.youtube.com/@flyiammrvilla"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gray-400 hover:text-[#06B391] transition-colors"
+                  >
                     <Youtube className="h-5 w-5" />
-                  </a> */}
+                  </a>
               </div>
             <GradientButton onClick={() => scrollToSection('contact')}>
               Book Now
             </GradientButton>
           </nav>
 
-          {/* Mobile menu button */}
-          <button
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            className="md:hidden text-gray-300 hover:text-white"
-          >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          {/* Mobile social + menu */}
+          <div className="flex md:hidden items-center space-x-4">
+            <a
+              title="Instagram"
+              href="https://www.instagram.com/fly_iammrvilla/reels/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-[#06B391] transition-colors"
+            >
+              <Instagram className="h-5 w-5" />
+            </a>
+            <a
+              title="YouTube"
+              href="https://www.youtube.com/@flyiammrvilla"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-400 hover:text-[#06B391] transition-colors"
+            >
+              <Youtube className="h-5 w-5" />
+            </a>
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="text-gray-300 hover:text-white"
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}

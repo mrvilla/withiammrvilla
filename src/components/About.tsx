@@ -3,9 +3,21 @@ import { Award, CheckCircle, Calendar } from 'lucide-react';
 const About = () => {
   const certifications = [
     {
-      title: "EASA A1/A3, A2 Remote Pilot Certificate",
+      title: "Category 2 Permission & Approval (UAS)",
+      issuer: "DIPS / MLIT Japan",
+      date: "Current",
+      verified: true
+    },
+    {
+      title: "EASA Open Category: A1, A2, A3",
       issuer: "Luftfahrt-Bundesamt",
       date: "2023",
+      verified: true
+    },
+    {
+      title: "Commercial Drone Insurance",
+      issuer: "MS&AD (Japan)",
+      date: "Current",
       verified: true
     },
     {
@@ -13,19 +25,7 @@ const About = () => {
       issuer: "Allianz",
       date: "Current",
       verified: true
-    },
-    // {
-    //   title: "Advanced Cinematography Certification",
-    //   issuer: "Drone Film Academy",
-    //   date: "2023",
-    //   verified: true
-    // },
-    // {
-    //   title: "Safety Management Systems",
-    //   issuer: "Professional Drone Pilots Association",
-    //   date: "2024",
-    //   verified: true
-    // }
+    }
   ];
 
   // const stats = [
@@ -43,8 +43,8 @@ const About = () => {
             Licensed & Certified
           </h2>
           <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-            With all necessary certifications and insurance 
-            to operate safely and legally for commercial & private projects.
+            Licensed for commercial operations in Japan and the EU, with insurance coverage
+            to fly safely and legally for commercial and creative projects.
           </p>
         </div>
 
