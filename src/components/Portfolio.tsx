@@ -1,192 +1,133 @@
 import { useState } from 'react';
-import { Play, Camera, Film, ExternalLink } from 'lucide-react';
+import { ExternalLink, Play } from 'lucide-react';
+import { getFeaturedVideo, getGridVideos, type PortfolioVideo } from '../data/videos';
 
-const Portfolio = () => {
-  const [activeTab, setActiveTab] = useState('all');
+const youtubeThumb = (id: string) =>
+  `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 
-  const portfolioItems = [
-    {
-      id: 1,
-      type: 'video',
-      title: "Luxury Real Estate Showcase",
-      thumbnail: "https://images.pexels.com/photos/1546166/pexels-photo-1546166.jpeg?auto=compress&cs=tinysrgb&w=800",
-      duration: "2:45",
-      category: "Real Estate"
-    },
-    {
-      id: 2,
-      type: 'photo',
-      title: "Coastal Sunset Aerial",
-      thumbnail: "https://images.pexels.com/photos/1619317/pexels-photo-1619317.jpeg?auto=compress&cs=tinysrgb&w=800",
-      category: "Tourism"
-    },
-    {
-      id: 3,
-      type: 'video',
-      title: "Film Production BTS",
-      thumbnail: "https://images.pexels.com/photos/1834386/pexels-photo-1834386.jpeg?auto=compress&cs=tinysrgb&w=800",
-      duration: "4:15",
-      category: "Film"
-    },
-    {
-      id: 4,
-      type: 'photo',
-      title: "Urban Architecture",
-      thumbnail: "https://images.pexels.com/photos/2044434/pexels-photo-2044434.jpeg?auto=compress&cs=tinysrgb&w=800",
-      category: "Commercial"
-    },
-    {
-      id: 5,
-      type: 'video',
-      title: "Wedding Ceremony Aerial",
-      thumbnail: "https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800",
-      duration: "3:30",
-      category: "Wedding"
-    },
-    {
-      id: 6,
-      type: 'photo',
-      title: "Mountain Landscape",
-      thumbnail: "https://images.pexels.com/photos/1562058/pexels-photo-1562058.jpeg?auto=compress&cs=tinysrgb&w=800",
-      category: "Tourism"
-    },
-    {
-      id: 7,
-      type: 'photo',
-      title: "Industrial Complex",
-      thumbnail: "https://images.pexels.com/photos/2159065/pexels-photo-2159065.jpeg?auto=compress&cs=tinysrgb&w=800",
-      category: "Commercial"
-    },
-    {
-      id: 8,
-      type: 'video',
-      title: "Resort Marketing Video",
-      thumbnail: "https://images.pexels.com/photos/1450360/pexels-photo-1450360.jpeg?auto=compress&cs=tinysrgb&w=800",
-      duration: "2:15",
-      category: "Tourism"
-    }
-  ];
+const youtubeEmbedSrc = (id: string) =>
+  `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
 
-  const filteredItems = activeTab === 'all' 
-    ? portfolioItems 
-    : portfolioItems.filter(item => item.type === activeTab);
+type LazyYouTubeProps = {
+  video: PortfolioVideo;
+  featured?: boolean;
+};
+
+const LazyYouTube = ({ video, featured = false }: LazyYouTubeProps) => {
+  const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <section id="portfolio" className="py-20 bg-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-            Portfolio
-          </h2>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto mb-8">
-            Explore our complete collection of aerial videography and photography work, 
-            showcasing stunning perspectives across various industries and creative projects.
-          </p>
+    <div>
+      <div
+        className={`relative aspect-video w-full bg-gray-900 ${
+          featured ? 'shadow-lg shadow-[#06B391]/10' : ''
+        }`}
+      >
+        {isPlaying ? (
+          <iframe
+            className="absolute inset-0 block h-full w-full rounded-2xl [transform:translateZ(0)] [backface-visibility:hidden]"
+            src={youtubeEmbedSrc(video.id)}
+            title={video.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setIsPlaying(true)}
+            className="group absolute inset-0 w-full overflow-hidden rounded-2xl text-left"
+            aria-label={`Play ${video.title}`}
+          >
+            <img
+              src={youtubeThumb(video.id)}
+              alt=""
+              className="block h-full w-full object-cover"
+              loading={featured ? 'eager' : 'lazy'}
+              onError={(event) => {
+                const fallback = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+                if (event.currentTarget.src !== fallback) {
+                  event.currentTarget.src = fallback;
+                }
+              }}
+            />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="rounded-full bg-black/50 p-5 transition-transform group-hover:scale-105">
+                <Play
+                  className="ml-1 h-10 w-10 fill-white text-white"
+                  aria-hidden="true"
+                />
+              </div>
+            </div>
+          </button>
+        )}
+      </div>
 
-          {/* Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            <button
-              onClick={() => setActiveTab('all')}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-                activeTab === 'all'
-                  ? 'bg-[#a47764] text-white'
-                  : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-              }`}
-            >
-              All Work
-            </button>
-            <button
-              onClick={() => setActiveTab('video')}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all flex items-center space-x-2 ${
-                activeTab === 'video'
-                  ? 'bg-[#a47764] text-white'
-                  : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-              }`}
-            >
-              <Film className="h-4 w-4" />
-              <span>Videos</span>
-            </button>
-            <button
-              onClick={() => setActiveTab('photo')}
-              className={`px-6 py-3 rounded-lg font-semibold transition-all flex items-center space-x-2 ${
-                activeTab === 'photo'
-                  ? 'bg-[#a47764] text-white'
-                  : 'bg-gray-700 text-gray-300 hover:bg-gray-600'
-              }`}
-            >
-              <Camera className="h-4 w-4" />
-              <span>Photos</span>
-            </button>
-          </div>
+      {featured && (
+        <div className="mt-6 text-center md:text-left">
+          <span className="mb-2 inline-block rounded-full bg-[#06B391]/20 px-3 py-1 text-xs font-semibold text-[#06B391]">
+            {video.category}
+          </span>
+          <h3 className="mt-2 text-2xl font-bold text-white md:text-3xl">{video.title}</h3>
+          {video.description && (
+            <p className="mt-3 max-w-3xl text-sm text-gray-300 md:text-base">
+              {video.description}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const Portfolio = () => {
+  const featured = getFeaturedVideo();
+  const gridVideos = getGridVideos();
+
+  if (!featured) return null;
+
+  return (
+    <section id="work" className="bg-black py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 text-center">
+          <h2 className="mb-6 text-4xl font-bold text-white md:text-5xl">Featured Work</h2>
+          <p className="mx-auto max-w-3xl text-xl text-gray-300">
+            Cinematic aerial storytelling from recent projects. More videos coming soon.
+          </p>
         </div>
 
-        {/* Portfolio Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {filteredItems.map((item) => (
-            <div key={item.id} className="group cursor-pointer">
-              <div className="relative aspect-square bg-gray-900 rounded-xl overflow-hidden mb-4">
-                <img
-                  src={item.thumbnail}
-                  alt={item.title}
-                  className="w-full h-full object-cover transition-transform group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
-                
-                {/* Video Play Button */}
-                {item.type === 'video' && (
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="bg-white/20 backdrop-blur-sm rounded-full p-3">
-                      <Play className="h-6 w-6 text-white ml-0.5" />
-                    </div>
-                  </div>
-                )}
+        <div className="mb-10">
+          <LazyYouTube video={featured} featured />
+        </div>
 
-                {/* Photo Icon */}
-                {item.type === 'photo' && (
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                    <div className="bg-white/20 backdrop-blur-sm rounded-full p-3">
-                      <Camera className="h-6 w-6 text-white" />
-                    </div>
-                  </div>
-                )}
-
-                {/* Duration for videos */}
-                {item.type === 'video' && item.duration && (
-                  <div className="absolute top-3 right-3">
-                    <span className="bg-black/60 text-white text-sm px-2 py-1 rounded">
-                      {item.duration}
-                    </span>
-                  </div>
-                )}
-
-                {/* Category Badge */}
-                <div className="absolute bottom-3 left-3">
-                  <span className="bg-[#a47764]/80 text-white text-xs px-2 py-1 rounded">
-                    {item.category}
+        {gridVideos.length > 0 && (
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {gridVideos.map((video) => (
+              <div key={video.id} className="group">
+                <LazyYouTube video={video} />
+                <div className="mt-4">
+                  <span className="text-xs font-semibold uppercase tracking-wide text-[#06B391]">
+                    {video.category}
                   </span>
-                </div>
-
-                {/* Type Badge */}
-                <div className="absolute top-3 left-3">
-                  <span className={`text-white text-xs px-2 py-1 rounded ${
-                    item.type === 'video' ? 'bg-[#c49882]/80' : 'bg-[#a47764]/80'
-                  }`}>
-                    {item.type === 'video' ? 'Video' : 'Photo'}
-                  </span>
+                  <h3 className="mt-1 text-lg font-semibold text-white transition-colors group-hover:text-[#08908D]">
+                    {video.title}
+                  </h3>
                 </div>
               </div>
-              <h4 className="text-white font-semibold group-hover:text-[#a47764] transition-colors">
-                {item.title}
-              </h4>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
 
-        <div className="text-center mt-12">
-          <button className="inline-flex items-center space-x-2 text-[#a47764] hover:text-[#c49882] transition-colors font-semibold">
-            <span>View Complete Portfolio</span>
+        <div className="mt-12 text-center">
+          <a
+            href="https://www.youtube.com/@flyiammrvilla"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center space-x-2 font-semibold text-[#06B391] transition-colors hover:text-[#08908D]"
+          >
+            <span>Watch more on YouTube</span>
             <ExternalLink className="h-4 w-4" />
-          </button>
+          </a>
         </div>
       </div>
     </section>

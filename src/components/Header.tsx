@@ -18,7 +18,7 @@ const Header = () => {
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-2">
             <FlyWithIamIcon className="h-8 w-8 text-sky-400" size={32} />
-            <span className="text-xl font-bold text-white">Fly with iammrvilla</span>
+            <span className="text-xl font-bold text-white">Stories from Above</span>
           </div>
 
           {/* Desktop Navigation */}

@@ -16,7 +16,7 @@ const Footer = () => {
           <div className="md:col-span-1">
             <div className="flex items-center space-x-2 mb-4">
               <FlyWithIamIcon className="h-8 w-8 text-sky-400" size={32} />
-              <span className="text-xl font-bold text-white">Fly with iammrvilla</span>
+              <span className="text-xl font-bold text-white">Stories from Above</span>
             </div>
             <p className="text-gray-400 mb-6">
               Professional drone videography and aerial cinematography from Tokyo, with projects across Germany, Spain, and beyond.

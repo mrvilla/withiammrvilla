@@ -1,7 +1,6 @@
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Portfolio from './components/Portfolio';
-import Photography from './components/Photography';
 import About from './components/About';
 import Services from './components/Services';
 import Contact from './components/Contact';
@@ -12,8 +11,7 @@ function App() {
     <div className="min-h-screen bg-black">
       <Header />
       <Hero />
-      {/* <Portfolio />
-      <Photography /> */}
+      <Portfolio />
       <About />
       <Services />
       <Contact />
