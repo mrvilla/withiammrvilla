@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { ExternalLink, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { getFeaturedVideo, getGridVideos, type PortfolioVideo } from '../data/videos';
+import { PortraitLatest, YouTubeLatest, useLatestYouTube } from './LatestUploads';
 
 const youtubeThumb = (id: string) =>
   `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
@@ -83,16 +84,19 @@ const LazyYouTube = ({ video, featured = false }: LazyYouTubeProps) => {
 const Portfolio = () => {
   const featured = getFeaturedVideo();
   const gridVideos = getGridVideos();
+  const { youtube, loading } = useLatestYouTube(featured?.id);
 
   if (!featured) return null;
 
   return (
-    <section id="work" className="bg-black py-20">
+    <section id="work" className="bg-black pb-20 pt-8">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 text-center">
+        <YouTubeLatest youtube={youtube} loading={loading} />
+
+        <div className="mb-8 text-center">
           <h2 className="mb-6 text-4xl font-bold text-white md:text-5xl">Featured Work</h2>
           <p className="mx-auto max-w-3xl text-xl text-gray-300">
-            Cinematic aerial storytelling from recent projects. More videos coming soon.
+            Cinematic aerial storytelling from recent projects.
           </p>
         </div>
 
@@ -118,17 +122,7 @@ const Portfolio = () => {
           </div>
         )}
 
-        <div className="mt-12 text-center">
-          <a
-            href="https://www.youtube.com/@flyiammrvilla"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 font-semibold text-[#06B391] transition-colors hover:text-[#08908D]"
-          >
-            <span>Watch more on YouTube</span>
-            <ExternalLink className="h-4 w-4" />
-          </a>
-        </div>
+        <PortraitLatest />
       </div>
     </section>
   );

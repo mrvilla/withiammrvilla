@@ -29,6 +29,12 @@ const Header = () => {
             >
               Home
             </button>
+            <button
+              onClick={() => scrollToSection('exhibition')}
+              className="text-gray-300 hover:text-[#08908D] transition-colors font-medium"
+            >
+              Exhibition
+            </button>
             <a
               href="https://linktr.ee/fly.iammrvilla"
               target="_blank"
@@ -125,6 +131,12 @@ const Header = () => {
                 className="block px-3 py-2 text-gray-300 hover:text-[#08908D] transition-colors w-full text-left"
               >
                 Home
+              </button>
+              <button
+                onClick={() => scrollToSection('exhibition')}
+                className="block px-3 py-2 text-gray-300 hover:text-[#08908D] transition-colors w-full text-left"
+              >
+                Exhibition
               </button>
               <a
                 href="https://linktr.ee/fly.iammrvilla"

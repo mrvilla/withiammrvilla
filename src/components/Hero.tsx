@@ -7,18 +7,17 @@ const Hero = () => {
   // };
 
   return (
-    <section id="home" className="relative min-h-screen p-1 flex items-center justify-center bg-black">
+    <section id="home" className="relative bg-black px-4 pb-4 pt-10 md:pb-6 md:pt-14">
       {/* Background Video Placeholder */}
       {/* <div className="absolute inset-0 opacity-20">
         <div className="w-full h-full bg-gradient-to-r from-sky-500/20 to-orange-500/20"></div>
       </div> */}
 
-      <div className="relative z-10 mx-auto text-center">
-        <div className="space-y-8">
-          <div className="space-y-4">
-            <h1 className="text-3xl md:text-5xl font-bold text-white leading-tight pt-8">
-              Drone videography for Real Estate, 
-              Film Production, Tourism, and Commercial Projects.
+      <div className="relative z-10 mx-auto w-full text-center md:w-[80%] lg:w-[75%]">
+        <div className="space-y-6">
+          <div>
+            <h1 className="text-2xl font-bold leading-snug text-white md:text-4xl">
+              Aerial cinematography for Film, Tourism, Real Estate, and more.
             </h1>
           </div>
 
@@ -38,7 +37,7 @@ const Hero = () => {
             </button>
           </div> */}
 
-          <div className="flex flex-wrap items-center justify-center gap-8 pt-8">
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
             <div className="flex items-center space-x-2 text-gray-400">
               <Award className="h-5 w-5 text-[#06B391]" />
               <span>Japan Category 2 &amp; EU A2 Certified</span>
